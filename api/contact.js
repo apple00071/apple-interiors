@@ -30,8 +30,7 @@ const SUSPICIOUS_PATTERNS = [
     /\b(viagra|cialis|casino|poker|loan|debt|crypto|bitcoin)\b/i,
     /\b(click here|visit now|act now|limited time)\b/i,
     /https?:\/\/[^\s]+/g, // URLs in messages
-    /(.)\1{4,}/g, // Repeated characters (aaaaa)
-    /[^\w\s@.-]/g, // Special characters (excluding common ones)
+    /(.)\1{5,}/g, // Repeated characters (aaaaaa)
 ];
 
 // Common spam keywords
@@ -130,15 +129,10 @@ function containsSuspiciousContent(text) {
 }
 
 function validateHoneypot(data) {
-    // Check for honeypot fields that should be empty
-    const honeypotFields = ['website', 'url', 'company_name', 'fax'];
-
-    for (const field of honeypotFields) {
-        if (data[field] && data[field].trim() !== '') {
-            return false; // Bot detected
-        }
+    // Use non-autofillable honeypot field name so browser autofill never false-positives
+    if (data.hp_trap && String(data.hp_trap).trim() !== '') {
+        return false; // Bot detected
     }
-
     return true;
 }
 
@@ -176,7 +170,7 @@ function validateFormData(data) {
     }
 
     // Content filtering
-    const fieldsToCheck = [data.fullName, data.emailAddress, data.message, data.projectDetails];
+    const fieldsToCheck = [data.fullName, data.emailAddress, data.message, data.projectMessage, data.projectDetails];
     for (const field of fieldsToCheck) {
         if (containsSuspiciousContent(field)) {
             errors.push('Message contains inappropriate content');
@@ -185,13 +179,9 @@ function validateFormData(data) {
     }
 
     // Check for overly long content (potential spam)
-    if (data.message && data.message.length > 2000) {
+    const msgText = data.message || data.projectMessage || '';
+    if (msgText.length > 2000) {
         errors.push('Message is too long');
-    }
-
-    // Check for minimum message length (too short might be spam)
-    if (data.message && data.message.trim().length < 10) {
-        errors.push('Please provide a more detailed message');
     }
 
     return errors;
@@ -595,6 +585,8 @@ module.exports = async function handler(req, res) {
             formData.isNRI === true || 
             formData.formSource === 'NRI Services'
         );
+
+        const resend = new Resend(process.env.RESEND_API_KEY);
 
         // Send admin notification email
         const adminEmailResult = await resend.emails.send({

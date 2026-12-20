@@ -282,7 +282,9 @@ class ContactFormManager {
                     const contentType = response.headers.get('content-type');
                     if (contentType && contentType.includes('application/json')) {
                         const errorData = await response.json();
-                        errorMessage = errorData.error || errorMessage;
+                        errorMessage = errorData.details?.length
+                            ? errorData.details.join('. ')
+                            : (errorData.error || errorMessage);
                     } else {
                         // Response is not JSON (likely HTML error page)
                         const textResponse = await response.text();
@@ -333,7 +335,8 @@ class ContactFormManager {
                 errorMessage += 'There was a technical issue with the submission. ';
                 showFallback = true;
             } else {
-                errorMessage += 'Please try again in a moment. ';
+                errorMessage += (error.message || 'Please try again in a moment.') + ' ';
+                showFallback = true;
             }
 
             // Add contact alternatives

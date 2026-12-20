@@ -49,7 +49,7 @@
 <body class="font-sans antialiased bg-background text-foreground"> <!-- Navigation will be loaded by shared-nav.js -->
     <!-- Main Content -->
     <main> <!-- Breadcrumb -->
-        <section class="bg-gray-50 py-8">
+        <section class="bg-[#faf7f2] py-8">
             <div class="container mx-auto px-4">
                 <nav class="text-sm">
                     <ol class="flex items-center space-x-2">
@@ -65,7 +65,7 @@
                 <div class="max-w-4xl mx-auto text-center">
                     <span class="text-primary text-xs uppercase tracking-widest font-normal block mb-3">Contact Us</span>
                     <h1 class="text-4xl md:text-6xl font-light text-secondary uppercase tracking-tight mb-6">
-                        Get in <span class="text-primary font-medium">Touch</span>
+                        Get in <span class="font-editorial italic text-primary font-normal lowercase font-medium">Touch</span>
                     </h1>
                     <p class="text-foreground/70 text-sm md:text-base font-normal leading-relaxed max-w-2xl mx-auto">
                         Let's discuss your project and create something extraordinary together.
@@ -73,7 +73,7 @@
                 </div>
             </div>
         </section> <!-- Contact Section -->
-        <section class="py-16 md:py-24 bg-gray-50 overflow-hidden">
+        <section class="py-16 md:py-24 bg-[#faf7f2] overflow-hidden">
             <div class="container mx-auto px-4">
                 <div class="max-w-6xl mx-auto">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -89,11 +89,10 @@
 
                             <!-- Contact Form -->
                             <form id="newContactForm" class="space-y-6" novalidate>
-                                <!-- Honeypot fields -->
+                                <!-- Honeypot field -->
                                 <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;"
                                     aria-hidden="true">
-                                    <input type="text" name="website" tabindex="-1" autocomplete="off">
-                                    <input type="text" name="company_name" tabindex="-1" autocomplete="off">
+                                    <input type="text" name="hp_trap" tabindex="-1" autocomplete="new-password">
                                 </div>
 
                                 <!-- Name and Email Row -->
@@ -102,7 +101,7 @@
                                         <label for="fullName" class="block text-xs font-normal uppercase tracking-widest text-secondary/70 mb-2">
                                             Full Name <span class="text-red-500">*</span> </label>
                                         <input type="text" id="fullName" name="fullName" required
-                                            class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40"
+                                            class="w-full px-5 py-4 bg-[#faf7f2] border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40"
                                             placeholder="John Doe">
                                         <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
                                     </div>
@@ -111,7 +110,7 @@
                                             class="block text-xs font-normal uppercase tracking-widest text-secondary/70 mb-2"> Email Address <span
                                                 class="text-red-500">*</span> </label>
                                         <input type="email" id="emailAddress" name="emailAddress" required
-                                            class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40"
+                                            class="w-full px-5 py-4 bg-[#faf7f2] border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40"
                                             placeholder="john@example.com">
                                         <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
                                     </div>
@@ -123,7 +122,7 @@
                                         <label for="phoneNumber" class="block text-xs font-normal uppercase tracking-widest text-secondary/70 mb-2">
                                             Phone Number <span class="text-red-500">*</span> </label>
                                         <input type="tel" id="phoneNumber" name="phoneNumber" required
-                                            class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40"
+                                            class="w-full px-5 py-4 bg-[#faf7f2] border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40"
                                             placeholder="+91 9876543210">
                                         <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
                                     </div>
@@ -132,7 +131,7 @@
                                             class="block text-xs font-normal uppercase tracking-widest text-secondary/70 mb-2"> Property Type
                                         </label>
                                         <select id="propertyType" name="propertyType"
-                                            class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary cursor-pointer">
+                                            class="w-full px-5 py-4 bg-[#faf7f2] border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary cursor-pointer">
                                             <option value="">Select Property Type</option>
                                             <option value="1BHK">1BHK Apartment</option>
                                             <option value="2BHK">2BHK Apartment</option>
@@ -151,7 +150,7 @@
                                     <label for="projectLocation" class="block text-xs font-normal uppercase tracking-widest text-secondary/70 mb-2">
                                         Project Location </label>
                                     <input type="text" id="projectLocation" name="projectLocation"
-                                        class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40"
+                                        class="w-full px-5 py-4 bg-[#faf7f2] border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40"
                                         placeholder="e.g., Kukatpally, Hyderabad">
                                 </div>
 
@@ -160,7 +159,7 @@
                                     <label for="projectMessage" class="block text-xs font-normal uppercase tracking-widest text-secondary/70 mb-2">
                                         Project Details & Requirements </label>
                                     <textarea id="projectMessage" name="projectMessage" rows="4"
-                                        class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40 resize-none"
+                                        class="w-full px-5 py-4 bg-[#faf7f2] border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40 resize-none"
                                         placeholder="Tell us about your project requirements, preferred style, timeline, or any specific needs..."></textarea>
                                 </div>
 
@@ -310,7 +309,7 @@
                 </div>
             </div>
         </section>
-        <section id="faq" class="py-16 bg-stone-50">
+        <section id="faq" class="py-16 bg-[#faf7f2]">
             <div class="container mx-auto px-4">
                 <div class="max-w-5xl mx-auto">
                     <div class="text-center mb-12">
