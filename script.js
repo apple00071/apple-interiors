@@ -127,6 +127,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     initializeFAQAccordions();
 
+    // Initialize modern interactive features
+    initializeHeroSlider();
+    initializeServicesShowcase();
+    initializeLightbox();
+    initializeVideoStories();
+
     // Initialize Lucide icons if available, or load dynamically if elements exist
     if (document.querySelector('[data-lucide]')) {
         if (window.lucide) {
@@ -278,16 +284,27 @@ function loadPortfolioItems(category) {
 
     allImages.forEach((image, index) => {
         const portfolioItem = document.createElement("div");
-        portfolioItem.className = "portfolio-item group relative overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 fade-in";
+        portfolioItem.className = "portfolio-item group relative overflow-hidden rounded-2xl shadow-md hover:shadow-2xl transition-all duration-300 fade-in cursor-pointer";
         portfolioItem.innerHTML = `
             <div class="aspect-[4/3] relative">
                 <img src="${image.src}" 
                       alt="${formatCategoryName(image.category)} Interior Design in Kukatpally Hyderabad by Apple Interiors - Modern ${image.category}" 
-                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                       loading="lazy">
-                <div class="portfolio-overlay"></div>
+                <div class="portfolio-overlay flex items-end justify-between p-5">
+                    <div>
+                        <span class="text-primary text-[10px] uppercase tracking-widest block">${formatCategoryName(image.category)}</span>
+                        <span class="text-white text-sm font-medium">View Project</span>
+                    </div>
+                    <span class="w-9 h-9 rounded-full bg-white/90 text-secondary flex items-center justify-center text-xs font-bold shadow">&nearrow;</span>
+                </div>
             </div>
         `;
+        portfolioItem.addEventListener("click", () => {
+            if (typeof window.openPortfolioLightbox === "function") {
+                window.openPortfolioLightbox(allImages, index);
+            }
+        });
         portfolioGrid.appendChild(portfolioItem);
 
         // Trigger animation
@@ -321,7 +338,7 @@ function initializeAnimations() {
     }, observerOptions);
 
     // Observe elements for animation
-    const animateElements = document.querySelectorAll(".fade-in, .slide-in-left, .slide-in-right");
+    const animateElements = document.querySelectorAll(".fade-in, .slide-in-left, .slide-in-right, .reveal-up");
     animateElements.forEach(el => {
         observer.observe(el);
     });
@@ -815,3 +832,321 @@ window.addEventListener("error", function (e) {
 window.addEventListener("resize", debounce(function () {
     // Handle responsive adjustments if needed
 }, 250));
+
+
+// ==========================================================================
+// INTERACTIVE BEFORE / AFTER SLIDER
+// ==========================================================================
+function initializeBeforeAfterSlider() {
+    const container = document.getElementById("ba-slider");
+    if (!container) return;
+
+    const afterLayer = document.getElementById("ba-after-layer");
+    const divider = document.getElementById("ba-divider");
+    const handle = document.getElementById("ba-handle");
+    let isDragging = false;
+
+    function updatePosition(clientX) {
+        const rect = container.getBoundingClientRect();
+        let pct = ((clientX - rect.left) / rect.width) * 100;
+        pct = Math.max(4, Math.min(96, pct));
+        afterLayer.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        divider.style.left = `${pct}%`;
+        handle.style.left = `${pct}%`;
+    }
+
+    handle.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        isDragging = true;
+        handle.classList.add("dragging");
+    });
+
+    container.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        handle.classList.add("dragging");
+        updatePosition(e.clientX);
+    });
+
+    window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        updatePosition(e.clientX);
+    });
+
+    window.addEventListener("mouseup", () => {
+        isDragging = false;
+        handle.classList.remove("dragging");
+    });
+
+    container.addEventListener("touchstart", (e) => {
+        if (e.touches[0]) updatePosition(e.touches[0].clientX);
+    }, { passive: true });
+
+    container.addEventListener("touchmove", (e) => {
+        if (e.touches[0]) updatePosition(e.touches[0].clientX);
+    }, { passive: true });
+}
+
+// ==========================================================================
+// INTERACTIVE INSTANT COST ESTIMATOR
+// ==========================================================================
+function initializeCostEstimator() {
+    const estimator = document.getElementById("cost-estimator");
+    if (!estimator) return;
+
+    const state = {
+        bhk: "2BHK",
+        tier: "Premium",
+        scope: "Full Home"
+    };
+
+    const pricingMatrix = {
+        "2BHK": {
+            "Full Home": { Essential: [5.5, 7.5], Premium: [7.5, 10.5], Luxury: [11.0, 15.0], days: "45–60 Days" },
+            "Kitchen + Wardrobes": { Essential: [3.2, 4.5], Premium: [4.5, 6.2], Luxury: [6.5, 8.8], days: "30–40 Days" },
+            "Kitchen Only": { Essential: [1.6, 2.4], Premium: [2.4, 3.5], Luxury: [3.8, 5.2], days: "21–30 Days" }
+        },
+        "3BHK": {
+            "Full Home": { Essential: [7.5, 10.0], Premium: [10.0, 14.0], Luxury: [14.5, 20.0], days: "50–70 Days" },
+            "Kitchen + Wardrobes": { Essential: [4.2, 5.8], Premium: [5.8, 8.0], Luxury: [8.5, 11.5], days: "35–45 Days" },
+            "Kitchen Only": { Essential: [1.9, 2.8], Premium: [2.8, 4.0], Luxury: [4.2, 5.8], days: "21–30 Days" }
+        },
+        "Villa": {
+            "Full Home": { Essential: [14.0, 19.0], Premium: [19.0, 26.0], Luxury: [28.0, 42.0], days: "75–90 Days" },
+            "Kitchen + Wardrobes": { Essential: [6.5, 9.0], Premium: [9.0, 12.5], Luxury: [13.0, 18.0], days: "40–55 Days" },
+            "Kitchen Only": { Essential: [2.5, 3.6], Premium: [3.6, 5.2], Luxury: [5.5, 7.8], days: "25–35 Days" }
+        }
+    };
+
+    const tierNotes = {
+        Essential: "BWR Plywood, Matte Laminates & Ebco Hardware",
+        Premium: "BWP Marine Ply, Acrylic/PU & Hettich Soft-Close",
+        Luxury: "Natural Veneer, Duco/Fluted Glass & Blum Hardware"
+    };
+
+    const priceEl = document.getElementById("est-price-range");
+    const timelineEl = document.getElementById("est-timeline");
+    const specEl = document.getElementById("est-spec-note");
+    const ctaBtn = document.getElementById("est-lock-btn");
+
+    function render() {
+        const entry = pricingMatrix[state.bhk][state.scope];
+        const [min, max] = entry[state.tier];
+        if (priceEl) priceEl.textContent = `₹${min}L – ₹${max}L*`;
+        if (timelineEl) timelineEl.textContent = entry.days;
+        if (specEl) specEl.textContent = tierNotes[state.tier];
+    }
+
+    estimator.querySelectorAll("[data-est-group]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const group = btn.getAttribute("data-est-group");
+            const val = btn.getAttribute("data-est-value");
+            state[group] = val;
+
+            estimator.querySelectorAll(`[data-est-group="${group}"]`).forEach((b) => {
+                b.classList.remove("active");
+            });
+            btn.classList.add("active");
+            render();
+        });
+    });
+
+    if (ctaBtn) {
+        ctaBtn.addEventListener("click", () => {
+            const propSelect = document.getElementById("homePropertyType");
+            const msgInput = document.getElementById("homeProjectMessage");
+            const entry = pricingMatrix[state.bhk][state.scope];
+            const [min, max] = entry[state.tier];
+
+            if (propSelect) {
+                propSelect.value = state.bhk;
+            }
+            if (msgInput) {
+                msgInput.value = `Interested in ${state.tier} ${state.scope} for a ${state.bhk} (Estimated: ₹${min}L–₹${max}L, ${entry.days}). Please share a detailed 3D plan & quote.`;
+            }
+            const contactSec = document.getElementById("contact");
+            if (contactSec) {
+                contactSec.scrollIntoView({ behavior: "smooth" });
+            }
+        });
+    }
+
+    render();
+}
+
+// ==========================================================================
+// PORTFOLIO LIGHTBOX MODAL
+// ==========================================================================
+function initializeLightbox() {
+    if (document.getElementById("portfolio-lightbox")) return;
+
+    const modal = document.createElement("div");
+    modal.id = "portfolio-lightbox";
+    modal.className = "lightbox-backdrop px-4";
+    modal.innerHTML = `
+        <button id="lb-close" aria-label="Close lightbox" class="fixed top-6 right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-primary text-white hover:text-secondary flex items-center justify-center text-xl transition-colors z-30">&times;</button>
+        <button id="lb-prev" aria-label="Previous image" class="fixed left-4 md:left-8 w-11 h-11 rounded-full bg-white/15 hover:bg-primary text-white hover:text-secondary flex items-center justify-center text-lg transition-colors z-30">&larr;</button>
+        <button id="lb-next" aria-label="Next image" class="fixed right-4 md:right-8 w-11 h-11 rounded-full bg-white/15 hover:bg-primary text-white hover:text-secondary flex items-center justify-center text-lg transition-colors z-30">&rarr;</button>
+        <div class="max-w-5xl w-full flex flex-col items-center">
+            <img id="lb-img" src="" alt="Project Preview" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl object-contain">
+            <div class="mt-4 flex items-center gap-4 text-white/90 text-xs uppercase tracking-widest">
+                <span id="lb-cat" class="px-3 py-1 rounded-full bg-primary text-secondary font-bold"></span>
+                <span id="lb-count"></span>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(modal);
+
+    let currentList = [];
+    let currentIndex = 0;
+
+    const imgEl = document.getElementById("lb-img");
+    const catEl = document.getElementById("lb-cat");
+    const countEl = document.getElementById("lb-count");
+
+    function showSlide(idx) {
+        if (!currentList.length) return;
+        currentIndex = (idx + currentList.length) % currentList.length;
+        const item = currentList[currentIndex];
+        imgEl.src = item.src;
+        imgEl.alt = `${formatCategoryName(item.category)} Interior Design - Apple Interiors Hyderabad`;
+        catEl.textContent = formatCategoryName(item.category);
+        countEl.textContent = `${currentIndex + 1} / ${currentList.length}`;
+    }
+
+    function closeModal() {
+        modal.classList.remove("open");
+        document.body.style.overflow = "";
+    }
+
+    window.openPortfolioLightbox = function (images, startIndex) {
+        currentList = images;
+        showSlide(startIndex || 0);
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+    };
+
+    document.getElementById("lb-close").addEventListener("click", closeModal);
+    document.getElementById("lb-prev").addEventListener("click", (e) => { e.stopPropagation(); showSlide(currentIndex - 1); });
+    document.getElementById("lb-next").addEventListener("click", (e) => { e.stopPropagation(); showSlide(currentIndex + 1); });
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "Escape") closeModal();
+        if (e.key === "ArrowLeft") showSlide(currentIndex - 1);
+        if (e.key === "ArrowRight") showSlide(currentIndex + 1);
+    });
+}
+
+
+// ==========================================================================
+// CLIENT VIDEO STORIES (CLICK-TO-PLAY YOUTUBE FACADE)
+// ==========================================================================
+function initializeVideoStories() {
+    const cards = document.querySelectorAll(".video-story-card");
+    if (!cards.length) return;
+
+    cards.forEach((card) => {
+        card.addEventListener("click", () => {
+            const ytId = card.getAttribute("data-yt-id");
+            const ytTitle = card.getAttribute("data-yt-title") || "Apple Interiors Client Story";
+            if (!ytId || card.dataset.playing === "true") return;
+
+            card.dataset.playing = "true";
+            card.classList.remove("cursor-pointer");
+            card.innerHTML = `
+                <iframe
+                    src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&playsinline=1"
+                    title="${ytTitle}"
+                    class="w-full h-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            `;
+        });
+    });
+}
+
+
+// ==========================================================================
+// SERVICES INTERACTIVE EDITORIAL SPLIT SHOWCASE
+// ==========================================================================
+function initializeServicesShowcase() {
+    const carousel = document.getElementById("services-carousel");
+    const prevBtn = document.getElementById("svc-prev");
+    const nextBtn = document.getElementById("svc-next");
+    if (carousel && prevBtn && nextBtn) {
+        const step = () => (window.innerWidth < 640 ? window.innerWidth * 0.82 : 384);
+        prevBtn.addEventListener("click", () => carousel.scrollBy({ left: -step(), behavior: "smooth" }));
+        nextBtn.addEventListener("click", () => carousel.scrollBy({ left: step(), behavior: "smooth" }));
+    }
+}
+
+
+// ==========================================================================
+// HERO BANNER SLIDER (REFERENCE-STYLE)
+// ==========================================================================
+function initializeHeroSlider() {
+    const slides = document.querySelectorAll(".hero-slide");
+    const dots = document.querySelectorAll(".hero-dot");
+    const prev = document.getElementById("hero-prev");
+    const next = document.getElementById("hero-next");
+    const headingEl = document.getElementById("hero-slide-heading");
+    const subEl = document.getElementById("hero-slide-sub");
+    if (!slides.length) return;
+
+    const slideCopy = [
+        {
+            title: 'Design that <br/><span class="font-editorial italic font-normal text-primary">Speaks for you</span>',
+            sub: 'Discover expert craftsmanship &amp; on-time delivery in Hyderabad from <strong class="text-white font-semibold">Apple Interiors</strong>.'
+        },
+        {
+            title: 'Bespoke Living <br/><span class="font-editorial italic font-normal text-primary">Spaces</span>',
+            sub: 'Statement TV units, fluted veneer panelling &amp; warm architectural cove lighting tailored to your home.'
+        },
+        {
+            title: 'Modular <br/><span class="font-editorial italic font-normal text-primary">Kitchens</span>',
+            sub: 'Ergonomic L-shaped, U-shaped &amp; island kitchens engineered with Blum &amp; Hettich soft-close hardware.'
+        }
+    ];
+
+    let current = 0;
+    let timer = null;
+
+    function goTo(idx) {
+        current = (idx + slides.length) % slides.length;
+        slides.forEach((s, i) => {
+            const active = i === current;
+            s.style.opacity = active ? "1" : "0";
+            s.style.zIndex = active ? "10" : "0";
+            s.style.pointerEvents = active ? "auto" : "none";
+        });
+        dots.forEach((d, i) => {
+            d.className = i === current
+                ? "hero-dot w-7 h-1.5 rounded-full bg-primary transition-all"
+                : "hero-dot w-2.5 h-1.5 rounded-full bg-white/70 transition-all";
+        });
+        if (headingEl && subEl && slideCopy[current]) {
+            headingEl.style.opacity = "0";
+            subEl.style.opacity = "0";
+            setTimeout(() => {
+                headingEl.innerHTML = slideCopy[current].title;
+                subEl.innerHTML = slideCopy[current].sub;
+                headingEl.style.opacity = "1";
+                subEl.style.opacity = "1";
+            }, 150);
+        }
+    }
+
+    function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => goTo(current + 1), 5000);
+    }
+
+    if (prev) prev.addEventListener("click", () => { goTo(current - 1); resetTimer(); });
+    if (next) next.addEventListener("click", () => { goTo(current + 1); resetTimer(); });
+    dots.forEach((d, i) => d.addEventListener("click", () => { goTo(i); resetTimer(); }));
+
+    resetTimer();
+}

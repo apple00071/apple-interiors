@@ -21,27 +21,27 @@ class SharedNavigation {
     createHeader() {
         return `
             <div class="fixed top-4 left-0 right-0 z-[100] px-4 flex justify-center pointer-events-none transition-all duration-300" id="pill-nav-container">
-                <header class="bg-white rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.04)] px-6 py-3 flex items-center justify-between w-full max-w-6xl pointer-events-auto border border-gray-100 relative">
+                <header class="bg-white/90 backdrop-blur-xl rounded-full shadow-[0_12px_40px_rgba(17,24,39,0.08)] px-6 py-3 flex items-center justify-between w-full max-w-6xl pointer-events-auto ring-1 ring-stone-200/70 relative">
                     
                     <!-- Logo -->
                     <a href="/" class="flex-shrink-0 flex items-center" aria-label="Apple Interiors Hyderabad Home" title="Apple Interiors - Best Interior Designers in Hyderabad">
                         <img src="/images/New-logo.png" alt="Apple Interiors Hyderabad Logo" class="h-12 md:h-16 object-contain">
                     </a>
 
-                    <!-- Desktop Nav (Absolutely Centered to Header/Screen Size) -->
-                    <nav class="hidden md:flex items-center space-x-5 lg:space-x-7 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-                        <a href="/" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors flex items-center h-8 leading-none ${this.currentPage === 'home' ? 'text-primary' : ''}">Home</a>
-                        <a href="/about" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors flex items-center h-8 leading-none ${this.currentPage === 'about' ? 'text-primary' : ''}">About</a>
-                        <a href="/services" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors flex items-center h-8 leading-none ${this.currentPage === 'services' ? 'text-primary' : ''}">Services</a>
-                        <a href="/portfolio" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors flex items-center h-8 leading-none ${this.currentPage === 'portfolio' ? 'text-primary' : ''}">Portfolio</a>
-                        <a href="/nri-interior-designers-hyderabad" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors flex items-center h-8 leading-none ${this.currentPage === 'nri' ? 'text-primary' : ''}">NRI Services</a>
-                        <a href="/blog" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors flex items-center h-8 leading-none ${this.currentPage === 'blog' ? 'text-primary' : ''}">Blog</a>
+                    <!-- Desktop Nav -->
+                    <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7">
+                        <a href="/" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors flex items-center h-8 leading-none whitespace-nowrap ${this.currentPage === 'home' ? 'text-primary' : ''}">Home</a>
+                        <a href="/about" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors flex items-center h-8 leading-none whitespace-nowrap ${this.currentPage === 'about' ? 'text-primary' : ''}">About</a>
+                        <a href="/services" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors flex items-center h-8 leading-none whitespace-nowrap ${this.currentPage === 'services' ? 'text-primary' : ''}">Services</a>
+                        <a href="/portfolio" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors flex items-center h-8 leading-none whitespace-nowrap ${this.currentPage === 'portfolio' ? 'text-primary' : ''}">Portfolio</a>
+                        <a href="/nri-interior-designers-hyderabad" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors flex items-center h-8 leading-none whitespace-nowrap ${this.currentPage === 'nri' ? 'text-primary' : ''}">NRI Services</a>
+                        <a href="/blog" class="text-secondary font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors flex items-center h-8 leading-none whitespace-nowrap ${this.currentPage === 'blog' ? 'text-primary' : ''}">Blog</a>
                     </nav>
 
                     <!-- Desktop Right Actions & Social Links -->
-                    <div class="hidden md:flex items-center space-x-4">
+                    <div class="hidden lg:flex items-center space-x-3 flex-shrink-0">
                         <!-- Social Media -->
-                        <div class="flex items-center space-x-3 mr-2 border-r border-gray-200 pr-4 h-6">
+                        <div class="hidden xl:flex items-center space-x-3 mr-1 border-r border-gray-200 pr-3 h-6">
                             <a href="https://www.facebook.com/appleinteriors.net/" target="_blank" rel="noopener noreferrer"
                                 class="text-secondary/60 hover:text-primary hover:scale-110 transition-all duration-300 flex items-center">
                                 <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
@@ -73,7 +73,7 @@ class SharedNavigation {
                     </div>
 
                     <!-- Mobile Menu Button -->
-                    <button id="mobile-menu-btn" class="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1.5 focus:outline-none z-50">
+                    <button id="mobile-menu-btn" class="lg:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1.5 focus:outline-none z-50">
                         <span class="block w-6 h-[2px] bg-secondary transition-transform duration-300 origin-center"></span>
                         <span class="block w-6 h-[2px] bg-secondary transition-opacity duration-300"></span>
                         <span class="block w-6 h-[2px] bg-secondary transition-transform duration-300 origin-center"></span>
@@ -82,7 +82,7 @@ class SharedNavigation {
             </div>
 
             <!-- Mobile Drawer -->
-            <div id="mobile-drawer" class="fixed inset-0 z-[90] bg-white flex flex-col pt-24 px-6 transform translate-x-full transition-transform duration-500 ease-in-out md:hidden overflow-y-auto">
+            <div id="mobile-drawer" class="fixed inset-0 z-[90] bg-white flex flex-col pt-24 px-6 transform translate-x-full transition-transform duration-500 ease-in-out lg:hidden overflow-y-auto">
                 <nav class="flex flex-col space-y-6 flex-grow">
                     <a href="/" class="text-3xl font-bold text-secondary uppercase tracking-wider ${this.currentPage === 'home' ? 'text-primary' : ''}">Home</a>
                     <a href="/about" class="text-3xl font-bold text-secondary uppercase tracking-wider ${this.currentPage === 'about' ? 'text-primary' : ''}">About</a>

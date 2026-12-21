@@ -158,8 +158,8 @@
       },
       "aggregateRating": {
         "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "reviewCount": "127"
+        "ratingValue": "5.0",
+        "reviewCount": "156"
       },
       "geo": {
         "@type": "GeoCoordinates",
@@ -222,8 +222,6 @@
     </script>
     <!-- Console Cleaner for Production -->
     <script src="/console-cleaner.js"></script>
-    <!-- Google Reviews Integration -->
-    <script src="/google-reviews.js" defer></script>
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="icon" type="image/png" sizes="48x48" href="/images/icon-48x48.png">
@@ -236,453 +234,546 @@
 
 <body class="font-sans antialiased bg-background text-foreground">
     <!-- Navigation will be loaded by shared-nav.js -->
-    <!-- Main Content -->
-        <!-- Hero Section - SweepingCorp Style -->
-        <section id="home" style="height: 100vh !important; min-height: 100vh !important; margin-top: 0 !important; padding-top: 120px !important; padding-bottom: 40px !important;" class="relative w-full overflow-hidden flex items-center justify-center">
-            <!-- Full Bleed Background Image -->
-            <div class="absolute inset-0 z-0 bg-secondary">
-                <img src="/images/new%20hero%20image.JPG" alt="Apple Interiors Premium Home Decor Showcase" class="w-full h-full object-cover object-center opacity-70" loading="eager" fetchpriority="high">
-                <!-- Clean flat overlay instead of gradients -->
-                <div class="absolute inset-0 bg-secondary/30"></div>
+    <main>
+        <!-- 1. Hero Section (Boho-Style Diagonal Split: Dark Left + Bright Unobstructed Photo Slider Right) -->
+        <section id="home" class="relative w-full overflow-hidden bg-[#141820] pt-24 lg:pt-0 min-h-screen flex flex-col lg:flex-row">
+            <!-- Background Photo Slider (Full-Bleed Across Hero) -->
+            <div class="relative w-full min-h-[48vh] sm:min-h-[54vh] lg:min-h-screen overflow-hidden order-1 lg:order-2">
+                <div class="hero-slide absolute inset-0 z-10 transition-opacity duration-700 opacity-100 pointer-events-auto">
+                    <img src="/images/new%20hero%20image.JPG" alt="Apple Interiors Hyderabad Luxury Living Space" class="w-full h-full object-cover object-center" loading="eager" fetchpriority="high">
+                </div>
+                <div class="hero-slide absolute inset-0 z-0 transition-opacity duration-700 opacity-0 pointer-events-none">
+                    <img src="/images/portfolio/living-room/124_00000.webp" alt="Apple Interiors Hyderabad Modern Living Room" class="w-full h-full object-cover object-center" loading="lazy">
+                </div>
+                <div class="hero-slide absolute inset-0 z-0 transition-opacity duration-700 opacity-0 pointer-events-none">
+                    <img src="/images/portfolio/kitchen/11_00000.webp" alt="Apple Interiors Hyderabad Modular Kitchen" class="w-full h-full object-cover object-center" loading="lazy">
+                </div>
+
+                <!-- Slider Controls -->
+                <button id="hero-prev" type="button" aria-label="Previous slide" class="flex absolute left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/90 text-secondary hover:bg-primary items-center justify-center transition-colors shadow-lg">&larr;</button>
+                <button id="hero-next" type="button" aria-label="Next slide" class="flex absolute right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/90 text-secondary hover:bg-primary items-center justify-center transition-colors shadow-lg">&rarr;</button>
+
+                <!-- Slide Dots -->
+                <div id="hero-dots" class="absolute bottom-5 left-1/2 lg:left-[72%] -translate-x-1/2 z-30 flex items-center gap-2 bg-black/35 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                    <button type="button" aria-label="Slide 1" class="hero-dot w-7 h-1.5 rounded-full bg-primary transition-all"></button>
+                    <button type="button" aria-label="Slide 2" class="hero-dot w-2.5 h-1.5 rounded-full bg-white/70 transition-all"></button>
+                    <button type="button" aria-label="Slide 3" class="hero-dot w-2.5 h-1.5 rounded-full bg-white/70 transition-all"></button>
+                </div>
             </div>
 
-            <!-- Centered Content -->
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
-                <p class="text-primary font-bold mb-4 tracking-[0.35em] uppercase text-sm md:text-base">Apple Interiors &bull; Hyderabad</p>
-                <h1 class="text-5xl md:text-7xl lg:text-8xl leading-[1.05] tracking-tight text-white font-normal uppercase max-w-5xl mx-auto">
-                    Apple Interiors <br/>
-                    <span class="text-primary font-medium">Hyderabad</span>
-                </h1>
-                <p class="mt-8 text-lg md:text-2xl text-white/90 font-normal max-w-4xl mx-auto">
-                    Top-Rated Interior Designers in Hyderabad &bull; 500+ Homes Delivered
-                </p>
-                
-                <div class="mt-8">
-                    <a href="#contact" class="group inline-flex items-center px-10 py-5 bg-primary text-secondary rounded-full text-base font-normal uppercase tracking-widest hover:bg-primary-hover hover:scale-105 transition-all duration-300 shadow-xl">
-                        Request a Quote
+            <!-- Left Side (Frosted Dark Glass Diagonal Panel over Full-Bleed Photo) -->
+            <div class="relative z-20 w-full lg:w-[50%] lg:absolute lg:inset-y-0 lg:left-0 bg-[#141820] lg:bg-[#141820]/70 lg:backdrop-blur-md text-white flex items-center order-2 lg:order-1 py-10 px-6 sm:px-10 lg:pl-16 lg:pr-24 lg:pt-24 boho-diagonal-panel">
+                <div class="max-w-lg mx-auto lg:mx-0">
+                    <h1 id="hero-slide-heading" class="text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-white font-light transition-opacity duration-300">
+                        Design that <br/>
+                        <span class="font-editorial italic font-normal text-primary">Speaks for you</span>
+                    </h1>
+                    <p id="hero-slide-sub" class="mt-4 text-sm sm:text-base text-stone-300 leading-relaxed max-w-md transition-opacity duration-300">
+                        Discover expert craftsmanship &amp; on-time delivery in Hyderabad from <strong class="text-white font-semibold">Apple Interiors</strong>.
+                    </p>
+
+                    <!-- 3 Mini Trust Stats (Boho-Style) -->
+                    <div class="mt-8 pt-6 border-t border-white/10 grid grid-cols-3 gap-4">
+                        <div>
+                            <div class="text-lg sm:text-xl font-bold text-primary">500+</div>
+                            <div class="text-[11px] text-stone-300 leading-tight mt-0.5">Homes Delivered</div>
+                        </div>
+                        <div class="border-l border-white/15 pl-4">
+                            <div class="text-lg sm:text-xl font-bold text-primary">Best Price</div>
+                            <div class="text-[11px] text-stone-300 leading-tight mt-0.5">Guaranteed</div>
+                        </div>
+                        <div class="border-l border-white/15 pl-4">
+                            <div class="text-lg sm:text-xl font-bold text-primary">5.0 &#9733;</div>
+                            <div class="text-[11px] text-stone-300 leading-tight mt-0.5">Google Rating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Choose Your Design Style (Boho-Style) -->
+        <section id="styles" class="py-14 md:py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal-up">
+                    <span class="text-primary text-xs uppercase tracking-[0.25em] font-bold block mb-2">Curated Aesthetics</span>
+                    <h2 class="text-3xl md:text-5xl font-light text-secondary uppercase tracking-tight">
+                        Choose Your <span class="font-editorial italic text-primary font-normal lowercase">Design</span> Style
+                    </h2>
+                    <p class="text-foreground/75 text-sm md:text-base mt-3">
+                        Expert guidance to make every inch of your home stylish, smart, and truly yours.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <a href="/complete-home-interiors-hyderabad" class="group bg-[#faf7f2] rounded-[22px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="/images/portfolio/living-room/124_00000.webp" alt="Modern Minimalist Interior Design Hyderabad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-base font-semibold text-secondary group-hover:text-primary transition-colors">Modern Minimalist</h3>
+                            <p class="text-xs text-foreground/70 mt-1">Clean lines, clutter-free storage &amp; warm neutral palettes.</p>
+                        </div>
+                    </a>
+
+                    <a href="/luxury-interior-designers-hyderabad" class="group bg-[#faf7f2] rounded-[22px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="/images/portfolio/kitchen/11_00000.webp" alt="Contemporary Luxury Interior Design Hyderabad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-base font-semibold text-secondary group-hover:text-primary transition-colors">Contemporary Luxury</h3>
+                            <p class="text-xs text-foreground/70 mt-1">Fluted glass, acrylic finishes &amp; ambient profile lighting.</p>
+                        </div>
+                    </a>
+
+                    <a href="/bedroom-interior-design-hyderabad" class="group bg-[#faf7f2] rounded-[22px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="/images/portfolio/bedroom/104.webp" alt="Warm Vastu Modern Interior Design Hyderabad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-base font-semibold text-secondary group-hover:text-primary transition-colors">Warm Vastu-Modern</h3>
+                            <p class="text-xs text-foreground/70 mt-1">Vastu-aligned layouts with earthy wood tones &amp; calm textures.</p>
+                        </div>
+                    </a>
+
+                    <a href="/false-ceiling-design-hyderabad" class="group bg-[#faf7f2] rounded-[22px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div class="aspect-[4/3] overflow-hidden">
+                            <img src="/images/portfolio/false-ceiling/141.webp" alt="Neo-Classical Interior Design Hyderabad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-base font-semibold text-secondary group-hover:text-primary transition-colors">Bespoke Classic</h3>
+                            <p class="text-xs text-foreground/70 mt-1">Statement ceilings, veneer panelling &amp; timeless proportions.</p>
+                        </div>
                     </a>
                 </div>
             </div>
-
-
         </section>
 
-        <!-- Services Section - What We Offer Grid Style -->
-        <section id="services" class="pt-12 pb-24 bg-[#fafaf9] rounded-t-[40px] shadow-sm relative z-20">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <!-- Section Header -->
-                <div class="max-w-3xl mx-auto text-center mb-10">
-                    <span class="text-primary text-xs uppercase tracking-widest font-normal">Our Services</span>
-                    <h2 class="text-4xl md:text-5xl font-light text-secondary mt-3 mb-6 uppercase tracking-tight">
-                        What We <span class="text-primary font-medium">Offer</span>
+        <!-- 4. Services Horizontal Carousel (Varna-Style) -->
+        <section id="services" class="py-20 bg-[#faf7f2]">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
+                    <div class="lg:col-span-5">
+                        <span class="text-primary text-xs uppercase tracking-[0.25em] font-bold block mb-2">Services</span>
+                        <h2 class="text-3xl md:text-5xl font-light text-secondary uppercase tracking-tight leading-tight">
+                            Our Interior <span class="font-editorial italic text-primary font-normal lowercase">Design</span> Services
+                        </h2>
+                    </div>
+                    <div class="lg:col-span-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                        <p class="text-foreground/75 text-sm md:text-base leading-relaxed max-w-xl">
+                            Comprehensive interior design and turnkey execution tailored to residential and commercial clients across Hyderabad.
+                        </p>
+                        <div class="flex items-center gap-3 flex-shrink-0">
+                            <button id="svc-prev" type="button" aria-label="Previous services" class="w-11 h-11 rounded-full bg-white text-secondary hover:bg-primary shadow-md flex items-center justify-center transition-colors">
+                                &larr;
+                            </button>
+                            <button id="svc-next" type="button" aria-label="Next services" class="w-11 h-11 rounded-full bg-secondary text-white hover:bg-primary hover:text-secondary shadow-md flex items-center justify-center transition-colors">
+                                &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="services-carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth" style="scrollbar-width: none; -ms-overflow-style: none;">
+                    <a href="/complete-home-interiors-hyderabad" class="snap-start flex-shrink-0 w-[82vw] sm:w-[330px] lg:w-[360px] group bg-white rounded-[20px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="aspect-[16/10] overflow-hidden bg-stone-100">
+                            <img src="/images/portfolio/living-room/124_00000.webp" alt="Residential Interiors Hyderabad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow justify-between">
+                            <div>
+                                <h3 class="text-lg font-semibold text-secondary group-hover:text-primary transition-colors mb-1.5">Residential Interiors</h3>
+                                <p class="text-foreground/70 text-sm leading-relaxed mb-4">Apartments, villas, independent houses &amp; penthouses across Hyderabad.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-secondary font-bold text-xs uppercase tracking-widest group-hover:text-primary transition-colors">
+                                Read More <span>&nearrow;</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="/commercial-interior-design-hyderabad" class="snap-start flex-shrink-0 w-[82vw] sm:w-[330px] lg:w-[360px] group bg-white rounded-[20px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="aspect-[16/10] overflow-hidden bg-stone-100">
+                            <img src="/images/20250322_211720.jpg" alt="Commercial Interiors Hyderabad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow justify-between">
+                            <div>
+                                <h3 class="text-lg font-semibold text-secondary group-hover:text-primary transition-colors mb-1.5">Commercial Interiors</h3>
+                                <p class="text-foreground/70 text-sm leading-relaxed mb-4">Offices, retail stores, clinics, showrooms &amp; co-working spaces.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-secondary font-bold text-xs uppercase tracking-widest group-hover:text-primary transition-colors">
+                                Read More <span>&nearrow;</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="/modular-kitchen-hyderabad" class="snap-start flex-shrink-0 w-[82vw] sm:w-[330px] lg:w-[360px] group bg-white rounded-[20px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="aspect-[16/10] overflow-hidden bg-stone-100">
+                            <img src="/images/portfolio/kitchen/11_00000.webp" alt="Modular Kitchens Hyderabad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow justify-between">
+                            <div>
+                                <h3 class="text-lg font-semibold text-secondary group-hover:text-primary transition-colors mb-1.5">Modular Kitchens</h3>
+                                <p class="text-foreground/70 text-sm leading-relaxed mb-4">Contemporary, functional &amp; durable kitchen solutions with Blum &amp; Hettich.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-secondary font-bold text-xs uppercase tracking-widest group-hover:text-primary transition-colors">
+                                Read More <span>&nearrow;</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="/wardrobe-design-hyderabad" class="snap-start flex-shrink-0 w-[82vw] sm:w-[330px] lg:w-[360px] group bg-white rounded-[20px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="aspect-[16/10] overflow-hidden bg-stone-100">
+                            <img src="/images/portfolio/bedroom/104.webp" alt="Wardrobes and Bedrooms Hyderabad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow justify-between">
+                            <div>
+                                <h3 class="text-lg font-semibold text-secondary group-hover:text-primary transition-colors mb-1.5">Wardrobes &amp; Bedrooms</h3>
+                                <p class="text-foreground/70 text-sm leading-relaxed mb-4">Sliding wardrobes, walk-in closets, and custom master bedroom suites.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-secondary font-bold text-xs uppercase tracking-widest group-hover:text-primary transition-colors">
+                                Read More <span>&nearrow;</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="/living-room-interior-design-hyderabad" class="snap-start flex-shrink-0 w-[82vw] sm:w-[330px] lg:w-[360px] group bg-white rounded-[20px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="aspect-[16/10] overflow-hidden bg-stone-100">
+                            <img src="/images/portfolio/false-ceiling/141.webp" alt="Living Room and False Ceilings Hyderabad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow justify-between">
+                            <div>
+                                <h3 class="text-lg font-semibold text-secondary group-hover:text-primary transition-colors mb-1.5">Living &amp; False Ceilings</h3>
+                                <p class="text-foreground/70 text-sm leading-relaxed mb-4">Statement TV units, fluted wall panelling &amp; architectural LED ceilings.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-secondary font-bold text-xs uppercase tracking-widest group-hover:text-primary transition-colors">
+                                Read More <span>&nearrow;</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <a href="/nri-interior-designers-hyderabad" class="snap-start flex-shrink-0 w-[82vw] sm:w-[330px] lg:w-[360px] group bg-white rounded-[20px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="aspect-[16/10] overflow-hidden bg-stone-100">
+                            <img src="/images/residential.jpg" alt="NRI and Luxury Villa Interiors Hyderabad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                        </div>
+                        <div class="p-6 flex flex-col flex-grow justify-between">
+                            <div>
+                                <h3 class="text-lg font-semibold text-secondary group-hover:text-primary transition-colors mb-1.5">NRI &amp; Luxury Turnkey</h3>
+                                <p class="text-foreground/70 text-sm leading-relaxed mb-4">Weekly WhatsApp video milestones &amp; 100% remote home handover.</p>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-secondary font-bold text-xs uppercase tracking-widest group-hover:text-primary transition-colors">
+                                Read More <span>&nearrow;</span>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Why Apple Interiors + Stats (Boho-Style) -->
+        <section id="about" class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-6 reveal-up">
+                        <span class="text-primary text-xs uppercase tracking-[0.25em] font-bold block mb-2">Why Apple Interiors?</span>
+                        <h2 class="text-3xl md:text-5xl font-light text-secondary uppercase tracking-tight leading-tight mb-5">
+                            Trusted by <span class="font-editorial italic text-primary font-normal lowercase">Hyderabad</span> Homeowners
+                        </h2>
+                        <p class="text-foreground/75 text-base leading-relaxed mb-8">
+                            Trusted by homeowners who want timeless elegance and smart functionality—delivered on time, on budget, and backed by a 10-year warranty.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <span class="w-8 h-8 rounded-full bg-primary/20 text-secondary font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">01</span>
+                                <div>
+                                    <h3 class="text-sm font-bold text-secondary uppercase tracking-wide">Personalized 3D Design</h3>
+                                    <p class="text-xs md:text-sm text-foreground/70 mt-0.5">See photorealistic renders of every room before production begins.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="w-8 h-8 rounded-full bg-primary/20 text-secondary font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">02</span>
+                                <div>
+                                    <h3 class="text-sm font-bold text-secondary uppercase tracking-wide">Factory-Finished Precision</h3>
+                                    <p class="text-xs md:text-sm text-foreground/70 mt-0.5">CNC-cut BWP marine ply with zero-bubble PUR edgebanding.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span class="w-8 h-8 rounded-full bg-primary/20 text-secondary font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">03</span>
+                                <div>
+                                    <h3 class="text-sm font-bold text-secondary uppercase tracking-wide">Dedicated Project Manager</h3>
+                                    <p class="text-xs md:text-sm text-foreground/70 mt-0.5">Single point of contact with weekly site &amp; WhatsApp updates.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 grid grid-cols-2 gap-5 reveal-up">
+                        <div class="bg-[#faf7f2] rounded-[28px] p-7 text-center shadow-sm">
+                            <div class="text-4xl md:text-5xl font-semibold text-primary">500+</div>
+                            <div class="text-xs uppercase tracking-widest text-secondary font-semibold mt-2">Happy Clients</div>
+                            <p class="text-xs text-foreground/65 mt-1">Homes delivered across Hyderabad</p>
+                        </div>
+                        <div class="bg-[#faf7f2] rounded-[28px] p-7 text-center shadow-sm">
+                            <div class="text-4xl md:text-5xl font-semibold text-primary">5.0 &#9733;</div>
+                            <div class="text-xs uppercase tracking-widest text-secondary font-semibold mt-2">Average Rating</div>
+                            <p class="text-xs text-foreground/65 mt-1">156 Google Reviews</p>
+                        </div>
+                        <div class="col-span-2 bg-[#faf7f2] rounded-[28px] p-7 text-center shadow-sm">
+                            <div class="text-4xl md:text-5xl font-semibold text-primary">8+</div>
+                            <div class="text-xs uppercase tracking-widest text-secondary font-semibold mt-2">Years Experience</div>
+                            <p class="text-xs text-foreground/65 mt-1">Serving Hyderabad since 2017</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 5-Step Simple Design Process (Varna-Style) -->
+        <section id="process" class="py-20 bg-[#faf7f2]">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+                <div class="max-w-3xl mx-auto text-center mb-14 reveal-up">
+                    <span class="text-primary text-xs uppercase tracking-[0.25em] font-bold">How We Work</span>
+                    <h2 class="text-3xl md:text-5xl font-light text-secondary mt-3 mb-3 uppercase tracking-tight">
+                        Our Simple <span class="font-editorial italic text-primary font-normal lowercase">5-Step</span> Design Process
                     </h2>
-                    <p class="text-foreground/70 text-sm md:text-base font-normal leading-relaxed max-w-2xl mx-auto">
-                        Comprehensive interior design services in Hyderabad tailored to transform your space into something extraordinary. From residential to commercial interiors, modular kitchens to false ceilings. Learn more on our <a href="/services" class="text-primary hover:underline font-medium">interior design services page</a>.
+                    <p class="text-foreground/75 text-sm md:text-base">
+                        Smooth, transparent, and predictable—from your first call to moving into your finished home.
                     </p>
                 </div>
-                <!-- Services Stacking Deck -->
-                <div class="max-w-5xl mx-auto mt-10 space-y-12">
-                    <!-- Service 1: Complete Interior Design -->
-                    <div class="stacking-card sticky bg-white rounded-[32px] shadow-lg p-6 md:py-8 md:px-10 flex flex-col md:flex-row gap-8 md:gap-10 items-center transition-all duration-300 cursor-pointer group" style="top: 100px; z-index: 10; margin-bottom: 40px;">
-                        <div class="w-full md:w-[55%]">
-                            <span class="text-primary text-[10px] uppercase tracking-widest font-normal block mb-1">01 / SERVICE</span>
-                            <h3 class="text-2xl md:text-3xl font-light text-secondary mb-2 uppercase tracking-wide group-hover:text-primary transition-colors">Complete Interior Design</h3>
-                            <p class="text-foreground/70 text-sm md:text-base font-normal leading-relaxed mb-4">
-                                Complete interior design solutions that blend functionality with aesthetic appeal to create your dream space. From residential homes to corporate offices.
-                            </p>
-                            <ul class="space-y-1.5 text-sm text-foreground/60 mb-4">
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Residential & Villa Interiors
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Commercial & Retail Spaces
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Office & Workspace Layouts
-                                </li>
-                            </ul>
-                            <a href="/services" class="inline-flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
-                                Learn More 
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                            </a>
-                        </div>
-                        <div class="w-full md:w-[45%] overflow-hidden rounded-[20px] aspect-[16/10] relative">
-                            <img src="/images/portfolio/living-room/124_00000.webp" alt="Complete Interior Design" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
-                    </div>
 
-                    <!-- Service 2: Space Planning -->
-                    <div class="stacking-card sticky bg-white rounded-[32px] shadow-lg p-6 md:py-8 md:px-10 flex flex-col md:flex-row gap-8 md:gap-10 items-center transition-all duration-300 cursor-pointer group" style="top: 120px; z-index: 20; margin-bottom: 40px;">
-                        <div class="w-full md:w-[55%]">
-                            <span class="text-primary text-[10px] uppercase tracking-widest font-normal block mb-1">02 / SERVICE</span>
-                            <h3 class="text-2xl md:text-3xl font-light text-secondary mb-2 uppercase tracking-wide group-hover:text-primary transition-colors">Space Planning</h3>
-                            <p class="text-foreground/70 text-sm md:text-base font-normal leading-relaxed mb-4">
-                                Optimize your space with strategic planning that maximizes functionality while maintaining visual harmony and standard furniture flow.
-                            </p>
-                            <ul class="space-y-1.5 text-sm text-foreground/60 mb-4">
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 2D & 3D Layout Optimization
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Ergonomic Circulation Paths
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Smart Storage Integration
-                                </li>
-                            </ul>
-                            <a href="/services" class="inline-flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
-                                Learn More 
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                            </a>
-                        </div>
-                        <div class="w-full md:w-[45%] overflow-hidden rounded-[20px] aspect-[16/10] relative">
-                            <img src="/images/residential.jpg" alt="Space Planning" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+                    <div class="bg-white rounded-[24px] p-6 text-center shadow-xs reveal-up">
+                        <span class="inline-flex w-11 h-11 rounded-full bg-secondary text-primary font-bold text-xs items-center justify-center mb-4">01</span>
+                        <h3 class="text-sm font-bold text-secondary uppercase tracking-wide mb-2">Free Site Visit</h3>
+                        <p class="text-xs text-foreground/75 leading-relaxed">We understand your vision and measure your space on site.</p>
                     </div>
-
-                    <!-- Service 3: Furniture Selection -->
-                    <div class="stacking-card sticky bg-white rounded-[32px] shadow-lg p-6 md:py-8 md:px-10 flex flex-col md:flex-row gap-8 md:gap-10 items-center transition-all duration-300 cursor-pointer group" style="top: 140px; z-index: 30; margin-bottom: 40px;">
-                        <div class="w-full md:w-[55%]">
-                            <span class="text-primary text-[10px] uppercase tracking-widest font-normal block mb-1">03 / SERVICE</span>
-                            <h3 class="text-2xl md:text-3xl font-light text-secondary mb-2 uppercase tracking-wide group-hover:text-primary transition-colors">Furniture Selection</h3>
-                            <p class="text-foreground/70 text-sm md:text-base font-normal leading-relaxed mb-4">
-                                Curated furniture pieces that perfectly complement your style, material requirements, and custom dimensional spaces.
-                            </p>
-                            <ul class="space-y-1.5 text-sm text-foreground/60 mb-4">
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Custom Sofa & Seating Design
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Premium Material Swatches
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Modular Storage & Fittings
-                                </li>
-                            </ul>
-                            <a href="/services" class="inline-flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
-                                Learn More 
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                            </a>
-                        </div>
-                        <div class="w-full md:w-[45%] overflow-hidden rounded-[20px] aspect-[16/10] relative">
-                            <img src="/images/20250322_211720.jpg" alt="Furniture Selection" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
+                    <div class="bg-white rounded-[24px] p-6 text-center shadow-xs reveal-up">
+                        <span class="inline-flex w-11 h-11 rounded-full bg-secondary text-primary font-bold text-xs items-center justify-center mb-4">02</span>
+                        <h3 class="text-sm font-bold text-secondary uppercase tracking-wide mb-2">2D &amp; 3D Design</h3>
+                        <p class="text-xs text-foreground/75 leading-relaxed">Detailed floor plans and 3D renders before execution starts.</p>
                     </div>
-
-                    <!-- Service 4: Color Consultation -->
-                    <div class="stacking-card sticky bg-white rounded-[32px] shadow-lg p-6 md:py-8 md:px-10 flex flex-col md:flex-row gap-8 md:gap-10 items-center transition-all duration-300 cursor-pointer group" style="top: 160px; z-index: 40; margin-bottom: 40px;">
-                        <div class="w-full md:w-[55%]">
-                            <span class="text-primary text-[10px] uppercase tracking-widest font-normal block mb-1">04 / SERVICE</span>
-                            <h3 class="text-2xl md:text-3xl font-light text-secondary mb-2 uppercase tracking-wide group-hover:text-primary transition-colors">Color Consultation</h3>
-                            <p class="text-foreground/70 text-sm md:text-base font-normal leading-relaxed mb-4">
-                                Expert color guidance to create the perfect palette that reflects your personality, improves natural light, and fits your layout.
-                            </p>
-                            <ul class="space-y-1.5 text-sm text-foreground/60 mb-4">
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Textured Wall Finishes & Wallpaper
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Color Theory & Light Analysis
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Palette Matching & Contrasting
-                                </li>
-                            </ul>
-                            <a href="/services" class="inline-flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
-                                Learn More 
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                            </a>
-                        </div>
-                        <div class="w-full md:w-[45%] overflow-hidden rounded-[20px] aspect-[16/10] relative">
-                            <img src="/images/portfolio/bedroom/104.webp" alt="Color Consultation" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
+                    <div class="bg-white rounded-[24px] p-6 text-center shadow-xs reveal-up">
+                        <span class="inline-flex w-11 h-11 rounded-full bg-secondary text-primary font-bold text-xs items-center justify-center mb-4">03</span>
+                        <h3 class="text-sm font-bold text-secondary uppercase tracking-wide mb-2">Material Selection</h3>
+                        <p class="text-xs text-foreground/75 leading-relaxed">Approve laminates, acrylics &amp; hardware at our studio.</p>
                     </div>
-
-                    <!-- Service 5: Project Management -->
-                    <div class="stacking-card sticky bg-white rounded-[32px] shadow-lg p-6 md:py-8 md:px-10 flex flex-col md:flex-row gap-8 md:gap-10 items-center transition-all duration-300 cursor-pointer group" style="top: 180px; z-index: 50; margin-bottom: 40px;">
-                        <div class="w-full md:w-[55%]">
-                            <span class="text-primary text-[10px] uppercase tracking-widest font-normal block mb-1">05 / SERVICE</span>
-                            <h3 class="text-2xl md:text-3xl font-light text-secondary mb-2 uppercase tracking-wide group-hover:text-primary transition-colors">Project Management</h3>
-                            <p class="text-foreground/70 text-sm md:text-base font-normal leading-relaxed mb-4">
-                                End-to-end execution supervision ensuring timely delivery, strict quality control, and seamless handover of your home.
-                            </p>
-                            <ul class="space-y-1.5 text-sm text-foreground/60 mb-4">
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 100% Quality Execution Checks
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Transparent Project Timelines
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Hassle-Free Material Procurements
-                                </li>
-                            </ul>
-                            <a href="/services" class="inline-flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
-                                Learn More 
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                            </a>
-                        </div>
-                        <div class="w-full md:w-[45%] overflow-hidden rounded-[20px] aspect-[16/10] relative">
-                            <img src="/images/new hero image.JPG" alt="Project Management" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
+                    <div class="bg-white rounded-[24px] p-6 text-center shadow-xs reveal-up">
+                        <span class="inline-flex w-11 h-11 rounded-full bg-secondary text-primary font-bold text-xs items-center justify-center mb-4">04</span>
+                        <h3 class="text-sm font-bold text-secondary uppercase tracking-wide mb-2">Factory Execution</h3>
+                        <p class="text-xs text-foreground/75 leading-relaxed">CNC precision production &amp; supervised site installation.</p>
                     </div>
-
-                    <!-- Service 6: Lighting Design -->
-                    <div class="stacking-card sticky bg-white rounded-[32px] shadow-lg p-6 md:py-8 md:px-10 flex flex-col md:flex-row gap-8 md:gap-10 items-center transition-all duration-300 cursor-pointer group" style="top: 200px; z-index: 60;">
-                        <div class="w-full md:w-[55%]">
-                            <span class="text-primary text-[10px] uppercase tracking-widest font-normal block mb-1">06 / SERVICE</span>
-                            <h3 class="text-2xl md:text-3xl font-light text-secondary mb-2 uppercase tracking-wide group-hover:text-primary transition-colors">Lighting Design</h3>
-                            <p class="text-foreground/70 text-sm md:text-base font-normal leading-relaxed mb-4">
-                                Strategic lighting layouts, fixture select, and wiring architectures that enhance space depth and mood settings.
-                            </p>
-                            <ul class="space-y-1.5 text-sm text-foreground/60 mb-4">
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Accent & Task Light Integrations
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Smart Home Dimmers & Controls
-                                </li>
-                                <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Energy-Efficient LED Systems
-                                </li>
-                            </ul>
-                            <a href="/services" class="inline-flex items-center gap-2 text-primary font-medium text-sm group-hover:gap-3 transition-all">
-                                Learn More 
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
-                            </a>
-                        </div>
-                        <div class="w-full md:w-[45%] overflow-hidden rounded-[20px] aspect-[16/10] relative">
-                            <img src="/images/portfolio/kitchen/11_00000.webp" alt="Lighting Design" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                        </div>
+                    <div class="bg-white rounded-[24px] p-6 text-center shadow-xs reveal-up sm:col-span-2 lg:col-span-1">
+                        <span class="inline-flex w-11 h-11 rounded-full bg-secondary text-primary font-bold text-xs items-center justify-center mb-4">05</span>
+                        <h3 class="text-sm font-bold text-secondary uppercase tracking-wide mb-2">Handover &amp; Care</h3>
+                        <p class="text-xs text-foreground/75 leading-relaxed">32-point quality check &amp; 10-year warranty support.</p>
                     </div>
                 </div>
+            </div>
         </section>
 
-
-        <!-- Portfolio Section -->
-        <section id="portfolio" class="py-24 bg-background border-t border-gray-200">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <!-- Section Title -->
-                <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-                    <div class="max-w-2xl">
-                        <h2 class="text-4xl md:text-6xl font-light text-secondary mb-4 uppercase tracking-tight">
-                            Featured <span class="text-primary font-normal">Projects</span>
+        <!-- 8. Straight From Our Happy Clients (Clean Video Stories) -->
+        <section id="testimonials" class="py-20 bg-[#141820] text-white relative overflow-hidden">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-6xl">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+                    <div class="max-w-3xl">
+                        <span class="text-primary text-xs uppercase tracking-[0.25em] font-semibold block mb-2">Straight From Our Happy Clients</span>
+                        <h2 class="text-4xl md:text-6xl font-light mb-2 uppercase tracking-tight text-white">
+                            Client <span class="font-editorial italic text-primary font-normal lowercase">Stories</span>
                         </h2>
-                        <p class="text-foreground text-lg font-normal mt-2">
-                            Explore our stunning portfolio of interior design projects showcasing our expertise in creating beautiful, functional spaces.
+                        <p class="text-stone-400 text-sm md:text-base mt-2">
+                            Watch real home walkthroughs and client reviews from across Hyderabad.
                         </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://www.youtube.com/@appleinteriors-hyderabad" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-primary text-white hover:text-secondary text-xs font-bold uppercase tracking-widest transition-all duration-300">
+                            YouTube Channel &rarr;
+                        </a>
+                        <a href="https://www.instagram.com/appleinteriors.hyderabad/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-primary text-white hover:text-secondary text-xs font-bold uppercase tracking-widest transition-all duration-300">
+                            Instagram Reels &rarr;
+                        </a>
                     </div>
                 </div>
 
-                <!-- Category filter -->
-                <div class="flex flex-wrap gap-4 mb-12">
-                    <button class="portfolio-filter-btn px-6 py-3 rounded-full text-xs font-normal uppercase tracking-widest transition-all duration-300 active" data-category="bedroom">
-                        Bedroom
-                    </button>
-                    <button class="portfolio-filter-btn px-6 py-3 rounded-full text-xs font-normal uppercase tracking-widest transition-all duration-300" data-category="living-room">
-                        Living Room
-                    </button>
-                    <button class="portfolio-filter-btn px-6 py-3 rounded-full text-xs font-normal uppercase tracking-widest transition-all duration-300" data-category="kitchen">
-                        Kitchen
-                    </button>
-                    <button class="portfolio-filter-btn px-6 py-3 rounded-full text-xs font-normal uppercase tracking-widest transition-all duration-300" data-category="dining">
-                        Dining
-                    </button>
-                    <button class="portfolio-filter-btn px-6 py-3 rounded-full text-xs font-normal uppercase tracking-widest transition-all duration-300" data-category="false-ceiling">
-                        False Ceiling
-                    </button>
+                <!-- 4 Clean Click-to-Play YouTube Video Stories (No White Third-Party Boxes) -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                    <div class="video-story-card group relative rounded-[24px] overflow-hidden bg-black/40 aspect-[9/16] cursor-pointer shadow-xl ring-1 ring-white/10" data-yt-id="kxRAnpJFTJ0" data-yt-title="3BHK Home Interior Review | Client Testimonial">
+                        <img src="https://i.ytimg.com/vi/kxRAnpJFTJ0/hqdefault.jpg" alt="3BHK Home Interior Review Client Testimonial Apple Interiors" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-14 h-14 rounded-full bg-primary text-secondary flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-[10px] uppercase tracking-widest text-primary font-bold block mb-1">Client Testimonial</span>
+                            <h3 class="text-xs md:text-sm font-semibold text-white leading-snug">3BHK Home Interior Review</h3>
+                        </div>
+                    </div>
+
+                    <div class="video-story-card group relative rounded-[24px] overflow-hidden bg-black/40 aspect-[9/16] cursor-pointer shadow-xl ring-1 ring-white/10" data-yt-id="VuQKqinUgLI" data-yt-title="Ananda Dazzle Narsingi Client Story">
+                        <img src="https://i.ytimg.com/vi/VuQKqinUgLI/hqdefault.jpg" alt="Ananda Dazzle Narsingi Client Story Apple Interiors" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-14 h-14 rounded-full bg-primary text-secondary flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-[10px] uppercase tracking-widest text-primary font-bold block mb-1">Narsingi &bull; Referral</span>
+                            <h3 class="text-xs md:text-sm font-semibold text-white leading-snug">Ananda Dazzle Home Tour</h3>
+                        </div>
+                    </div>
+
+                    <div class="video-story-card group relative rounded-[24px] overflow-hidden bg-black/40 aspect-[9/16] cursor-pointer shadow-xl ring-1 ring-white/10" data-yt-id="zpqRWI03Qic" data-yt-title="Vasavi Lake City Curved Interiors">
+                        <img src="https://i.ytimg.com/vi/zpqRWI03Qic/hqdefault.jpg" alt="Vasavi Lake City Curved Interiors Apple Interiors" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-14 h-14 rounded-full bg-primary text-secondary flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-[10px] uppercase tracking-widest text-primary font-bold block mb-1">Vasavi Lake City</span>
+                            <h3 class="text-xs md:text-sm font-semibold text-white leading-snug">Curved Bespoke 3BHK</h3>
+                        </div>
+                    </div>
+
+                    <div class="video-story-card group relative rounded-[24px] overflow-hidden bg-black/40 aspect-[9/16] cursor-pointer shadow-xl ring-1 ring-white/10" data-yt-id="hhvJqfgdya8" data-yt-title="Hall, Kitchen and Dining Transformation">
+                        <img src="https://i.ytimg.com/vi/hhvJqfgdya8/hqdefault.jpg" alt="Hall Kitchen and Dining Interior Design Apple Interiors" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-85" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="w-14 h-14 rounded-full bg-primary text-secondary flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                                <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 right-4">
+                            <span class="text-[10px] uppercase tracking-widest text-primary font-bold block mb-1">Full Walkthrough</span>
+                            <h3 class="text-xs md:text-sm font-semibold text-white leading-snug">Hall, Kitchen &amp; Dining</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. Portfolio Section -->
+        <section id="portfolio" class="py-24 bg-[#faf7f2]">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6">
+                    <div class="max-w-2xl">
+                        <span class="text-primary text-xs uppercase tracking-[0.25em] font-semibold block mb-2">Selected Works</span>
+                        <h2 class="text-4xl md:text-5xl font-light text-secondary mb-3 uppercase tracking-tight">
+                            Featured <span class="font-editorial italic text-primary font-normal lowercase">Projects</span>
+                        </h2>
+                        <p class="text-foreground/80 text-base font-normal">
+                            Click any project below to inspect full-resolution finishes across our 500+ Hyderabad homes.
+                        </p>
+                    </div>
+                    <a href="/portfolio" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-secondary hover:text-primary transition-colors">
+                        View Full Gallery &rarr;
+                    </a>
                 </div>
 
-                <!-- Portfolio Grid -->
-                <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <!-- Portfolio items will be loaded here by JavaScript -->
+                <div class="flex flex-wrap gap-3 mb-10">
+                    <button class="portfolio-filter-btn px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-widest transition-all duration-300 active" data-category="bedroom">Bedroom</button>
+                    <button class="portfolio-filter-btn px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-widest transition-all duration-300" data-category="living-room">Living Room</button>
+                    <button class="portfolio-filter-btn px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-widest transition-all duration-300" data-category="kitchen">Kitchen</button>
+                    <button class="portfolio-filter-btn px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-widest transition-all duration-300" data-category="dining">Dining</button>
+                    <button class="portfolio-filter-btn px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-widest transition-all duration-300" data-category="false-ceiling">False Ceiling</button>
                 </div>
+
+                <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
                 <div id="no-images-message" class="text-center py-12 hidden">
                     <p class="text-foreground text-lg font-normal">No images available for this category.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Testimonials Section -->
-        <section id="testimonials" class="py-16 bg-secondary text-white relative overflow-hidden">
-            <div class="absolute inset-0 bg-primary opacity-5"></div>
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="max-w-4xl mb-8">
-                    <h2 class="text-4xl md:text-6xl font-light mb-4 uppercase tracking-tight text-white">
-                        Client <span class="text-primary font-normal">Stories</span>
-                    </h2>
-                </div>
-                <div class="relative overflow-hidden mx-auto">
-                    <!-- Loading state -->
-                    <div id="testimonials-loading" class="text-center py-8">
-                        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-                        <p class="mt-4 text-white/80 font-normal">Loading customer reviews...</p>
-                    </div>
-                    <div class="flex flex-nowrap gap-6 py-4 animate-scroll" style="display: none;">
-                        <!-- Reviews will be loaded dynamically by Google Reviews API -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Brands Section -->
+        <!-- 10. Brands & Communities -->
         <section id="brands" class="brand-section py-16 bg-white overflow-hidden">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8 mb-10">
-                <h2 class="text-2xl font-light text-secondary uppercase tracking-tight text-center">
-                    Our Brand Partners
+                <h2 class="text-xs font-bold text-secondary/70 uppercase tracking-[0.25em] text-center">
+                    Trusted Hardware &amp; Material Partners
                 </h2>
             </div>
             <div class="brand-container flex overflow-hidden">
                 <div class="flex gap-16 items-center animate-scroll whitespace-nowrap min-w-max">
-                    <!-- Set 1 (16 Real User-Provided Brand Logos) -->
-                    <img src="/images/brands/blum.svg" alt="Blum" style="height: 38px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/ebco.svg" alt="Ebco" style="height: 38px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/hettich.png" alt="Hettich" style="height: 34px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/sleek.jpg" alt="Sleek" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/havells.svg" alt="Havells" style="height: 24px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/wipro.svg" alt="Wipro" style="height: 28px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/philips.jpg" alt="Philips" style="height: 25px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/crompton.webp" alt="Crompton" style="height: 25px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/atomberg.svg" alt="Atomberg" style="height: 30px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/royale_touche.png" alt="Royale Touche" style="height: 46px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/centuryply.png" alt="Century Ply" style="height: 34px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/greenply.svg" alt="Greenply" style="height: 36px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/action_tesa.png" alt="Action Tesa" style="height: 34px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/merino.jpg" alt="Merino" style="height: 46px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/greenlam.png" alt="Greenlam" style="height: 46px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/jaquar.svg" alt="Jaquar" style="height: 36px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-
-                    <!-- Set 2 (16 Real User-Provided Brand Logos Duplicate for Continuous Loop) -->
-                    <img src="/images/brands/blum.svg" alt="Blum" style="height: 38px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/ebco.svg" alt="Ebco" style="height: 38px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/hettich.png" alt="Hettich" style="height: 34px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/sleek.jpg" alt="Sleek" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/havells.svg" alt="Havells" style="height: 24px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/wipro.svg" alt="Wipro" style="height: 28px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/philips.jpg" alt="Philips" style="height: 25px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/crompton.webp" alt="Crompton" style="height: 25px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/atomberg.svg" alt="Atomberg" style="height: 30px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/royale_touche.png" alt="Royale Touche" style="height: 46px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/centuryply.png" alt="Century Ply" style="height: 34px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/greenply.svg" alt="Greenply" style="height: 36px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/action_tesa.png" alt="Action Tesa" style="height: 34px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/merino.jpg" alt="Merino" style="height: 46px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/greenlam.png" alt="Greenlam" style="height: 46px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/brands/jaquar.svg" alt="Jaquar" style="height: 36px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
+                    <img src="/images/brands/blum.svg" alt="Blum" style="height: 38px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/ebco.svg" alt="Ebco" style="height: 38px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/hettich.png" alt="Hettich" style="height: 34px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/sleek.jpg" alt="Sleek" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/havells.svg" alt="Havells" style="height: 24px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/wipro.svg" alt="Wipro" style="height: 28px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/philips.jpg" alt="Philips" style="height: 25px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/crompton.webp" alt="Crompton" style="height: 25px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/atomberg.svg" alt="Atomberg" style="height: 30px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/royale_touche.png" alt="Royale Touche" style="height: 46px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/centuryply.png" alt="Century Ply" style="height: 34px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/greenply.svg" alt="Greenply" style="height: 36px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/action_tesa.png" alt="Action Tesa" style="height: 34px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/merino.jpg" alt="Merino" style="height: 46px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/greenlam.png" alt="Greenlam" style="height: 46px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/jaquar.svg" alt="Jaquar" style="height: 36px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/blum.svg" alt="Blum" style="height: 38px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/ebco.svg" alt="Ebco" style="height: 38px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/hettich.png" alt="Hettich" style="height: 34px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/sleek.jpg" alt="Sleek" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/havells.svg" alt="Havells" style="height: 24px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/wipro.svg" alt="Wipro" style="height: 28px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/philips.jpg" alt="Philips" style="height: 25px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/crompton.webp" alt="Crompton" style="height: 25px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/atomberg.svg" alt="Atomberg" style="height: 30px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/royale_touche.png" alt="Royale Touche" style="height: 46px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/centuryply.png" alt="Century Ply" style="height: 34px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/greenply.svg" alt="Greenply" style="height: 36px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/action_tesa.png" alt="Action Tesa" style="height: 34px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/merino.jpg" alt="Merino" style="height: 46px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/greenlam.png" alt="Greenlam" style="height: 46px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/brands/jaquar.svg" alt="Jaquar" style="height: 36px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
                 </div>
             </div>
         </section>
 
-        <!-- Our Clients Section -->
-        <section id="clients" class="brand-section py-16 bg-white overflow-hidden border-t border-gray-100">
+        <section id="clients" class="brand-section py-16 bg-[#faf7f2] overflow-hidden">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8 mb-10">
-                <h2 class="text-2xl font-light text-secondary uppercase tracking-tight text-center">
-                    Our Clients
+                <h2 class="text-xs font-bold text-secondary/70 uppercase tracking-[0.25em] text-center">
+                    Homes Designed Across Premier Communities
                 </h2>
             </div>
             <div class="brand-container flex overflow-hidden">
                 <div class="flex gap-16 items-center animate-scroll whitespace-nowrap min-w-max">
-                    <!-- Set 1 -->
-                    <img src="/images/clients/myhome.png" alt="My Home Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/aparna.svg" alt="Aparna Constructions" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/prestige.png" alt="Prestige Group" style="height: 36px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/rajapushpa.png" alt="Rajapushpa Properties" style="height: 36px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/jayabheri.png" alt="Jayabheri Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/honer.png" alt="Honer Homes" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/auro_kohinoor.svg" alt="Auro Realty Kohinoor" style="height: 42px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/smr.png" alt="SMR Holdings" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/brigade.png" alt="Brigade Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <!-- Set 2 -->
-                    <img src="/images/clients/myhome.png" alt="My Home Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/aparna.svg" alt="Aparna Constructions" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/prestige.png" alt="Prestige Group" style="height: 36px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/rajapushpa.png" alt="Rajapushpa Properties" style="height: 36px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/jayabheri.png" alt="Jayabheri Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/honer.png" alt="Honer Homes" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/auro_kohinoor.svg" alt="Auro Realty Kohinoor" style="height: 42px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/smr.png" alt="SMR Holdings" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/brigade.png" alt="Brigade Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <!-- Set 3 -->
-                    <img src="/images/clients/myhome.png" alt="My Home Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/aparna.svg" alt="Aparna Constructions" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/prestige.png" alt="Prestige Group" style="height: 36px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/rajapushpa.png" alt="Rajapushpa Properties" style="height: 36px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/jayabheri.png" alt="Jayabheri Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/honer.png" alt="Honer Homes" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/auro_kohinoor.svg" alt="Auro Realty Kohinoor" style="height: 42px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/smr.png" alt="SMR Holdings" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/brigade.png" alt="Brigade Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <!-- Set 4 -->
-                    <img src="/images/clients/myhome.png" alt="My Home Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/aparna.svg" alt="Aparna Constructions" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/prestige.png" alt="Prestige Group" style="height: 36px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/rajapushpa.png" alt="Rajapushpa Properties" style="height: 36px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/jayabheri.png" alt="Jayabheri Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/honer.png" alt="Honer Homes" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/auro_kohinoor.svg" alt="Auro Realty Kohinoor" style="height: 42px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/smr.png" alt="SMR Holdings" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
-                    <img src="/images/clients/brigade.png" alt="Brigade Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0 transition-all duration-300">
+                    <img src="/images/clients/myhome.png" alt="My Home Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/aparna.svg" alt="Aparna Constructions" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/prestige.png" alt="Prestige Group" style="height: 36px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/rajapushpa.png" alt="Rajapushpa Properties" style="height: 36px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/jayabheri.png" alt="Jayabheri Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/honer.png" alt="Honer Homes" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/auro_kohinoor.svg" alt="Auro Realty Kohinoor" style="height: 42px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/smr.png" alt="SMR Holdings" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/brigade.png" alt="Brigade Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/myhome.png" alt="My Home Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/aparna.svg" alt="Aparna Constructions" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/prestige.png" alt="Prestige Group" style="height: 36px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/rajapushpa.png" alt="Rajapushpa Properties" style="height: 36px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/jayabheri.png" alt="Jayabheri Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/honer.png" alt="Honer Homes" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/auro_kohinoor.svg" alt="Auro Realty Kohinoor" style="height: 42px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/smr.png" alt="SMR Holdings" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
+                    <img src="/images/clients/brigade.png" alt="Brigade Group" style="height: 32px;" class="w-auto object-contain flex-shrink-0" loading="lazy">
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="py-24 bg-background">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-4xl mx-auto text-center">
-                    <h2 class="text-4xl md:text-6xl font-light text-secondary mb-8 uppercase tracking-tight">
-                        CRAFTING <span class="text-primary font-normal">BEAUTIFUL</span> LIVING SPACES
-                    </h2>
-                    <p class="text-foreground text-lg md:text-xl font-normal leading-relaxed mb-16">
-                        At Apple Interiors, we believe that great design has the power to transform spaces and enhance lives. Our expert interior designers in Hyderabad combine creativity with functionality. With 8+ years of experience and 500+ completed projects, we are the trusted choice.
-                    </p>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        <div class="bg-white p-8 rounded-[32px] border border-gray-100 shadow-sm hover:shadow-xl transition-shadow">
-                            <div class="w-14 h-14 bg-primary text-secondary rounded-full flex items-center justify-center mb-6 mx-auto">
-                                <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 0 0-3.078 0L3 18.25V21h3.75l2.25-3.078a3 3 0 0 0 0-3.078L7.5 13.5m10.5-9.75-9.375 9.375a2.25 2.25 0 0 0 0 3.182l1.414 1.414a2.25 2.25 0 0 0 3.182 0L22.5 8.25m-4.5-4.5 4.5 4.5" />
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-normal text-secondary mb-3 uppercase">Creative Design</h3>
-                            <p class="text-foreground text-sm font-normal">Innovative and unique design solutions tailored to your style and needs.</p>
-                        </div>
-                        <div class="bg-white p-8 rounded-[32px] border border-gray-100 shadow-sm hover:shadow-xl transition-shadow">
-                            <div class="w-14 h-14 bg-primary text-secondary rounded-full flex items-center justify-center mb-6 mx-auto">
-                                <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v16.5h16.5M12 6.75h5.25m-5.25 3h5.25M12 13.5h5.25M7.5 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5" />
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-normal text-secondary mb-3 uppercase">Expert Planning</h3>
-                            <p class="text-foreground text-sm font-normal">Detailed space planning and layout optimization for maximum functionality.</p>
-                        </div>
-                        <div class="bg-white p-8 rounded-[32px] border border-gray-100 shadow-sm hover:shadow-xl transition-shadow">
-                            <div class="w-14 h-14 bg-primary text-secondary rounded-full flex items-center justify-center mb-6 mx-auto">
-                                <svg class="w-6 h-6 text-secondary" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.746 3.746 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" />
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-normal text-secondary mb-3 uppercase">Quality Materials</h3>
-                            <p class="text-foreground text-sm font-normal">Premium materials and finishes that ensure lasting beauty and durability.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ Section -->
+        <!-- 11. FAQ Section -->
         <section id="faq" class="py-24 bg-white">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-4xl mx-auto">
-                    <div class="text-center mb-16">
-                        <h2 class="text-4xl md:text-6xl font-light text-secondary mb-6 uppercase tracking-tight">
-                            Got <span class="text-primary font-normal">Questions?</span>
+                    <div class="text-center mb-14">
+                        <h2 class="text-4xl md:text-5xl font-light text-secondary mb-4 uppercase tracking-tight">
+                            Got <span class="font-editorial italic text-primary font-normal lowercase">Questions?</span>
                         </h2>
                     </div>
                     <div class="space-y-4">
-                        <div class="faq-item rounded-[20px] p-6 bg-background shadow-xs hover:shadow-md transition-shadow">
+                        <div class="faq-item rounded-[20px] p-6 bg-[#faf7f2] shadow-xs hover:shadow-md transition-shadow">
                             <button type="button" class="faq-question w-full flex items-center justify-between text-left group">
                                 <h3 class="text-lg md:text-xl font-normal text-secondary uppercase tracking-wide group-hover:text-primary transition-colors">What is the cost of 2BHK interior design in Hyderabad?</h3>
-                                <div class="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center group-hover:bg-primary group-hover:text-secondary transition-colors">
+                                <div class="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center group-hover:bg-primary group-hover:text-secondary transition-colors flex-shrink-0 ml-4">
                                     <svg class="w-5 h-5 faq-icon transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
                                 </div>
                             </button>
@@ -690,10 +781,10 @@
                                 <p>Every home is unique. We provide a detailed, itemized quotation after a thorough site visit and design consultation, ensuring you get the best value for your specific requirements without any hidden costs.</p>
                             </div>
                         </div>
-                        <div class="faq-item rounded-[20px] p-6 bg-background shadow-xs hover:shadow-md transition-shadow">
+                        <div class="faq-item rounded-[20px] p-6 bg-[#faf7f2] shadow-xs hover:shadow-md transition-shadow">
                             <button type="button" class="faq-question w-full flex items-center justify-between text-left group">
                                 <h3 class="text-lg md:text-xl font-normal text-secondary uppercase tracking-wide group-hover:text-primary transition-colors">How long does a full home interior project take?</h3>
-                                <div class="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center group-hover:bg-primary group-hover:text-secondary transition-colors">
+                                <div class="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center group-hover:bg-primary group-hover:text-secondary transition-colors flex-shrink-0 ml-4">
                                     <svg class="w-5 h-5 faq-icon transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
                                 </div>
                             </button>
@@ -701,10 +792,10 @@
                                 <p>A typical 2BHK or 3BHK interior design project in Hyderabad takes around 6 to 10 weeks from design finalisation to handover, depending on the size of the home and complexity of the design.</p>
                             </div>
                         </div>
-                        <div class="faq-item rounded-[20px] p-6 bg-background shadow-xs hover:shadow-md transition-shadow">
+                        <div class="faq-item rounded-[20px] p-6 bg-[#faf7f2] shadow-xs hover:shadow-md transition-shadow">
                             <button type="button" class="faq-question w-full flex items-center justify-between text-left group">
                                 <h3 class="text-lg md:text-xl font-normal text-secondary uppercase tracking-wide group-hover:text-primary transition-colors">Do you offer modular kitchen design?</h3>
-                                <div class="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center group-hover:bg-primary group-hover:text-secondary transition-colors">
+                                <div class="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center group-hover:bg-primary group-hover:text-secondary transition-colors flex-shrink-0 ml-4">
                                     <svg class="w-5 h-5 faq-icon transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
                                 </div>
                             </button>
@@ -717,46 +808,42 @@
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="py-24 bg-secondary text-white relative overflow-hidden">
+        <!-- 12. Contact Section -->
+        <section id="contact" class="py-24 bg-[#141820] text-white relative overflow-hidden">
             <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 <div class="max-w-4xl mx-auto">
-                    <div class="text-center mb-16">
-                        <h2 class="text-4xl md:text-6xl font-light text-white mb-6 uppercase tracking-tight">
-                            Start Your <span class="text-primary font-normal">Project</span>
+                    <div class="text-center mb-14">
+                        <span class="text-primary text-xs uppercase tracking-[0.25em] font-semibold block mb-2">Free Consultation</span>
+                        <h2 class="text-4xl md:text-6xl font-light text-white mb-4 uppercase tracking-tight">
+                            Start Your <span class="font-editorial italic text-primary font-normal lowercase">Project</span>
                         </h2>
                     </div>
                     <div class="bg-white text-secondary p-8 md:p-12 rounded-[32px] shadow-2xl">
-                        <!-- Status Messages -->
                         <div id="home-contact-status" class="hidden mb-6"></div>
-                        <!-- Contact Form -->
                         <form id="homeContactForm" class="space-y-6" novalidate>
-                            <!-- Honeypot -->
-                            <div style="position: absolute; left: -9999px; opacity: 0;" aria-hidden="true">
-                                <input type="text" name="website" tabindex="-1">
-                                <input type="url" name="url" tabindex="-1">
-                                <input type="text" name="company_name" tabindex="-1">
+                            <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+                                <input type="text" name="hp_trap" tabindex="-1" autocomplete="new-password">
                             </div>
                             
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
-                                    <label for="homeFullName" class="block text-xs font-normal uppercase tracking-widest text-secondary/70 mb-2">Full Name *</label>
-                                    <input type="text" id="homeFullName" name="fullName" required class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40" placeholder="John Doe">
+                                    <label for="homeFullName" class="block text-xs font-semibold uppercase tracking-widest text-secondary/70 mb-2">Full Name *</label>
+                                    <input type="text" id="homeFullName" name="fullName" required class="w-full px-5 py-4 bg-[#faf7f2] rounded-xl focus:bg-white focus:ring-2 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40" placeholder="Your Full Name">
                                 </div>
                                 <div>
-                                    <label for="homeEmailAddress" class="block text-xs font-normal uppercase tracking-widest text-secondary/70 mb-2">Email *</label>
-                                    <input type="email" id="homeEmailAddress" name="emailAddress" required class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40" placeholder="john@example.com">
+                                    <label for="homeEmailAddress" class="block text-xs font-semibold uppercase tracking-widest text-secondary/70 mb-2">Email *</label>
+                                    <input type="email" id="homeEmailAddress" name="emailAddress" required class="w-full px-5 py-4 bg-[#faf7f2] rounded-xl focus:bg-white focus:ring-2 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40" placeholder="you@example.com">
                                 </div>
                             </div>
                             
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
-                                    <label for="homePhoneNumber" class="block text-xs font-normal uppercase tracking-widest text-secondary/70 mb-2">Phone *</label>
-                                    <input type="tel" id="homePhoneNumber" name="phoneNumber" required class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40" placeholder="+91 9876543210">
+                                    <label for="homePhoneNumber" class="block text-xs font-semibold uppercase tracking-widest text-secondary/70 mb-2">Phone *</label>
+                                    <input type="tel" id="homePhoneNumber" name="phoneNumber" required class="w-full px-5 py-4 bg-[#faf7f2] rounded-xl focus:bg-white focus:ring-2 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40" placeholder="+91 9876543210">
                                 </div>
                                 <div>
-                                    <label for="homePropertyType" class="block text-xs font-normal uppercase tracking-widest text-secondary/70 mb-2">Property Type</label>
-                                    <select id="homePropertyType" name="propertyType" class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary cursor-pointer">
+                                    <label for="homePropertyType" class="block text-xs font-semibold uppercase tracking-widest text-secondary/70 mb-2">Property Type</label>
+                                    <select id="homePropertyType" name="propertyType" class="w-full px-5 py-4 bg-[#faf7f2] rounded-xl focus:bg-white focus:ring-2 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary cursor-pointer">
                                         <option value="">Select Property Type</option>
                                         <option value="1BHK">1BHK Apartment</option>
                                         <option value="2BHK">2BHK Apartment</option>
@@ -767,36 +854,23 @@
                             </div>
  
                             <div>
-                                <label for="homeProjectMessage" class="block text-xs font-normal uppercase tracking-widest text-secondary/70 mb-2">Message</label>
-                                <textarea id="homeProjectMessage" name="projectMessage" rows="4" class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-xl focus:bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40 resize-none" placeholder="Project details..."></textarea>
+                                <label for="homeProjectMessage" class="block text-xs font-semibold uppercase tracking-widest text-secondary/70 mb-2">Message</label>
+                                <textarea id="homeProjectMessage" name="projectMessage" rows="4" class="w-full px-5 py-4 bg-[#faf7f2] rounded-xl focus:bg-white focus:ring-2 focus:ring-primary outline-none transition-all duration-300 font-normal text-secondary placeholder-secondary/40 resize-none" placeholder="Tell us about your apartment/villa, location in Hyderabad &amp; tentative possession date..."></textarea>
                             </div>
  
-                            <button type="submit" id="homeSubmitBtn" class="w-full bg-primary hover:bg-primary-hover text-secondary font-normal uppercase tracking-widest py-5 rounded-xl transition-all duration-300 text-sm">
-                                <span class="btn-text">Submit Request</span>
+                            <button type="submit" id="homeSubmitBtn" class="w-full bg-primary hover:bg-primary-hover text-secondary font-bold uppercase tracking-widest py-5 rounded-full transition-all duration-300 text-sm shadow-lg">
+                                <span class="btn-text">Submit Request &rarr;</span>
                             </button>
                         </form>
                     </div>
                 </div>
             </div>
         </section>
+    </main>
     <!-- Footer -->
     <div id="shared-footer"></div>
-    <!-- WhatsApp Widget -->
-    <a href="https://wa.me/919160577899?text=Hi%2C%20I%20am%20interested%20in%20interior%20design%20services%20for%20my%20property.%20Could%20you%20help%20me%3F"
-        target="_blank" rel="noopener noreferrer"
-        class="fixed bottom-8 right-8 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-colors duration-300 z-50">
-        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-            <path
-                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-        </svg>
-    </a>
     <!-- JavaScript -->
     <script src="script.js"></script>
     <script src="/footer.js"></script>
-
 </body>
-
 </html>
-
-
-
