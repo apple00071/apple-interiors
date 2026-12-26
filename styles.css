@@ -1500,19 +1500,7 @@ section,
   outline: none !important;
 }
 
-/* 5. Stacking Cards Premium Scroll Effect Styles */
-.stacking-card {
-  position: sticky;
-  transform-origin: center top;
-  will-change: transform, filter;
-  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease;
-}
-
-/* Add a beautiful tactile depth and soft backdrop blur on stack hover */
-.stacking-card:hover {
-  transform: translateY(-8px) scale(1.01) !important;
-  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.1) !important;
-}
+/* Stacking cards disabled to prevent sticky content overlap while scrolling */
 
 
 /* ==========================================================================

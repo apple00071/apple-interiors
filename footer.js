@@ -210,8 +210,8 @@ class SharedFooter {
 
         <!-- WhatsApp Widget -->
         <div class="fixed bottom-8 right-8 z-[1001] flex flex-col items-end pointer-events-none" style="font-family: sans-serif;">
-            <!-- WhatsApp Popup Bubble -->
-            <div id="whatsapp-popup" style="margin-bottom: 16px; margin-right: 8px; background: rgba(255, 255, 255, 0.98); border: 1px solid #e5e7eb; border-radius: 16px; padding: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); max-width: 270px; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease; transform: translateY(16px); opacity: 0; pointer-events: auto; position: relative; display: flex; flex-direction: column; gap: 8px; text-align: left;">
+            <!-- WhatsApp Popup Bubble (kept minimized so it never covers forms or mobile CTAs) -->
+            <div id="whatsapp-popup" style="display: none; margin-bottom: 16px; margin-right: 8px; background: rgba(255, 255, 255, 0.98); border: 1px solid #e5e7eb; border-radius: 16px; padding: 16px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); max-width: 270px; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease; transform: translateY(16px); opacity: 0; pointer-events: auto; position: relative; flex-direction: column; gap: 8px; text-align: left;">
                 <!-- Close Button -->
                 <button id="close-whatsapp-popup" style="position: absolute; top: 10px; right: 10px; background: transparent; border: none; color: #9ca3af; cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; outline: none;" aria-label="Close popup">
                     <svg style="width: 14px; height: 14px;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -266,16 +266,7 @@ class SharedFooter {
 
             footerContainer.innerHTML = this.createFooter();
 
-            // Slide up popup bubble after 5 seconds delay
-            setTimeout(() => {
-                const popup = document.getElementById('whatsapp-popup');
-                if (popup) {
-                    popup.style.transform = 'translateY(0)';
-                    popup.style.opacity = '1';
-                }
-            }, 5000);
-
-            // Handle closing the popup
+            // Handle closing the popup if ever opened manually
             const closeBtn = document.getElementById('close-whatsapp-popup');
             if (closeBtn) {
                 closeBtn.addEventListener('click', (e) => {

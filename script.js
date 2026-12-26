@@ -976,21 +976,59 @@ function initializeCostEstimator() {
 // ==========================================================================
 // PORTFOLIO LIGHTBOX MODAL
 // ==========================================================================
+function getPortfolioProjectDetails(category, index) {
+    const detailsMap = {
+        bedroom: {
+            title: "Custom Master Bedroom Suite",
+            specs: "BWP Marine Ply • Soft-Close Wardrobes • Warm Cove Lighting • Hyderabad"
+        },
+        "living-room": {
+            title: "Contemporary Living & TV Unit",
+            specs: "Fluted Veneer Panelling • Ambient LED Profile • Custom Seating • Hyderabad"
+        },
+        kitchen: {
+            title: "Ergonomic Modular Kitchen",
+            specs: "Blum & Hettich Hardware • High-Gloss Acrylic / Laminate • BWP Ply • Hyderabad"
+        },
+        dining: {
+            title: "Bespoke Dining & Crockery Unit",
+            specs: "Tinted Fluted Glass • Quartz Countertop • Integrated Lighting • Hyderabad"
+        },
+        "false-ceiling": {
+            title: "Architectural False Ceiling",
+            specs: "Gypsum & POP Detailing • Recessed Spotlights • Cove Illumination • Hyderabad"
+        }
+    };
+    const key = (category || "").trim().toLowerCase();
+    const base = detailsMap[key] || {
+        title: `${formatCategoryName(category)} Interior Project`,
+        specs: "Turnkey Execution • BWP Marine Ply • 10-Year Warranty • Hyderabad"
+    };
+    return {
+        title: `${base.title} #${(index || 0) + 1}`,
+        specs: base.specs
+    };
+}
+
 function initializeLightbox() {
     if (document.getElementById("portfolio-lightbox")) return;
 
     const modal = document.createElement("div");
     modal.id = "portfolio-lightbox";
-    modal.className = "lightbox-backdrop px-4";
+    modal.className = "lightbox-backdrop px-4 z-[2000]";
     modal.innerHTML = `
         <button id="lb-close" aria-label="Close lightbox" class="fixed top-6 right-6 w-11 h-11 rounded-full bg-white/15 hover:bg-primary text-white hover:text-secondary flex items-center justify-center text-xl transition-colors z-30">&times;</button>
         <button id="lb-prev" aria-label="Previous image" class="fixed left-4 md:left-8 w-11 h-11 rounded-full bg-white/15 hover:bg-primary text-white hover:text-secondary flex items-center justify-center text-lg transition-colors z-30">&larr;</button>
         <button id="lb-next" aria-label="Next image" class="fixed right-4 md:right-8 w-11 h-11 rounded-full bg-white/15 hover:bg-primary text-white hover:text-secondary flex items-center justify-center text-lg transition-colors z-30">&rarr;</button>
         <div class="max-w-5xl w-full flex flex-col items-center">
-            <img id="lb-img" src="" alt="Project Preview" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl object-contain">
-            <div class="mt-4 flex items-center gap-4 text-white/90 text-xs uppercase tracking-widest">
-                <span id="lb-cat" class="px-3 py-1 rounded-full bg-primary text-secondary font-bold"></span>
-                <span id="lb-count"></span>
+            <img id="lb-img" src="" alt="Project Preview" class="max-h-[72vh] w-auto rounded-2xl shadow-2xl object-contain">
+            <div class="mt-4 text-center max-w-2xl">
+                <div class="flex items-center justify-center gap-3 text-white/90 text-xs uppercase tracking-widest mb-1.5">
+                    <span id="lb-cat" class="px-3 py-1 rounded-full bg-primary text-secondary font-bold"></span>
+                    <span id="lb-count"></span>
+                </div>
+                <h3 id="lb-title" class="text-white text-base md:text-lg font-semibold"></h3>
+                <p id="lb-specs" class="text-stone-300 text-xs md:text-sm mt-1"></p>
             </div>
         </div>
     `;
@@ -1002,15 +1040,20 @@ function initializeLightbox() {
     const imgEl = document.getElementById("lb-img");
     const catEl = document.getElementById("lb-cat");
     const countEl = document.getElementById("lb-count");
+    const titleEl = document.getElementById("lb-title");
+    const specsEl = document.getElementById("lb-specs");
 
     function showSlide(idx) {
         if (!currentList.length) return;
         currentIndex = (idx + currentList.length) % currentList.length;
         const item = currentList[currentIndex];
+        const details = getPortfolioProjectDetails(item.category, currentIndex);
         imgEl.src = item.src;
         imgEl.alt = `${formatCategoryName(item.category)} Interior Design - Apple Interiors Hyderabad`;
         catEl.textContent = formatCategoryName(item.category);
         countEl.textContent = `${currentIndex + 1} / ${currentList.length}`;
+        titleEl.textContent = item.title || details.title;
+        specsEl.textContent = item.specs || details.specs;
     }
 
     function closeModal() {

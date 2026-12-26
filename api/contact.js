@@ -142,6 +142,20 @@ function validateEmail(email) {
     return emailRegex.test(email);
 }
 
+function isSuspiciousBotIdentity(fullName, email) {
+    const trimmedName = (fullName || '').trim();
+    // Reject single-word random consonant-heavy bot names like "Jmppmhw", "Rmkzkeay", "Kjlrqpqgj"
+    if (trimmedName && !/\s/.test(trimmedName) && /[bcdfghjklmnpqrstvwxz]{5,}/i.test(trimmedName)) {
+        return true;
+    }
+    // Reject Gmail dot-trick spam addresses (3+ dots in local part, e.g. d.t.o.b.ar2.61.2.2.005@gmail.com)
+    const [localPart, domain] = (email || '').toLowerCase().split('@');
+    if ((domain === 'gmail.com' || domain === 'googlemail.com') && localPart && (localPart.split('.').length - 1) >= 3) {
+        return true;
+    }
+    return false;
+}
+
 function validatePhone(phone) {
     const phoneRegex = /^[\+]?[1-9][\d]{9,14}$/;
     const cleanPhone = phone.replace(/[\s\-\(\)]/g, '');
@@ -167,6 +181,10 @@ function validateFormData(data) {
     // Anti-spam validation
     if (!validateHoneypot(data)) {
         errors.push('Spam detected');
+    }
+
+    if (isSuspiciousBotIdentity(data.fullName, data.emailAddress)) {
+        errors.push('Spam detected: invalid contact identity');
     }
 
     // Content filtering
@@ -547,19 +565,17 @@ module.exports = async function handler(req, res) {
             }
         }
 
-        // Enhanced bot detection based on behavior analysis
-        if (behaviorAnalysis && behaviorAnalysis.isSuspicious) {
-            console.log('Suspicious behavior detected:', {
+        // Enforce client-side behavior analysis to block direct POST bots & instant-fill scripts
+        if (!behaviorAnalysis || typeof behaviorAnalysis.timeSpent !== 'number' || behaviorAnalysis.timeSpent < 3000 || (behaviorAnalysis.keystrokes < 3 && behaviorAnalysis.interactionCount < 3)) {
+            console.log('Blocked automated/bot submission:', {
                 ip: clientIP,
-                behaviorAnalysis,
-                suspiciousIndicators: behaviorAnalysis.suspiciousIndicators
+                behaviorAnalysis
             });
 
-            // For now, log but don't block (you can change this to block if needed)
-            // return res.status(400).json({
-            //     success: false,
-            //     error: 'Suspicious activity detected'
-            // });
+            return res.status(400).json({
+                success: false,
+                error: 'Automated submission detected. Please complete the form manually and try again.'
+            });
         }
 
         // Validate form data (includes anti-spam checks)

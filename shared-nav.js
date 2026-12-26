@@ -10,12 +10,22 @@ class SharedNavigation {
         const path = window.location.pathname;
         if (path === '/' || path === '/index.html') return 'home';
         if (path.includes('about')) return 'about';
-        if (path.includes('services')) return 'services';
-        if (path.includes('portfolio')) return 'portfolio';
+        if (
+            path.includes('services') ||
+            path.includes('modular-kitchen') ||
+            path.includes('bedroom-interior') ||
+            path.includes('living-room-interior') ||
+            path.includes('false-ceiling') ||
+            path.includes('wardrobe-design') ||
+            path.includes('complete-home-interiors') ||
+            path.includes('commercial-interior') ||
+            path.includes('luxury-interior')
+        ) return 'services';
+        if (path.includes('portfolio') || path.includes('case-studies')) return 'portfolio';
         if (path.includes('nri')) return 'nri';
         if (path.includes('contact')) return 'contact';
         if (path.includes('blog')) return 'blog';
-        return 'home';
+        return '';
     }
 
     createHeader() {
